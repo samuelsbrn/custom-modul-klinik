@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View untuk Menambahkan Field di Form Kontak/Pasien (res.partner) -->
+    <record id="view_partner_form_inherit_clinic" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.clinic</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Data Medis Klinik">
+                    <group>
+                        <group>
+                            <field name="is_clinic_patient"/>
+                            <field name="blood_type"/>
+                        </group>
+                        <group>
+                            <field name="allergy_history"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- View untuk Menambahkan Field di Form Produk (product.template) -->
+    <record id="view_product_template_form_inherit_klinik" model="ir.ui.view">
+        <field name="name">product.template.form.klinik</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Informasi Medis &amp; Jasa">
+                    <group>
+                        <group string="Kategori Produk">
+                            <field name="is_obat"/>
+                            <field name="is_jasa_medis"/>
+                        </group>
+                        <group string="Spesifikasi Obat" invisible="is_obat == False">
+                            <field name="komposisi"/>
+                            <field name="dosis_anjuran"/>
+                            <field name="efek_samping"/>
+                        </group>
+                        <group string="Spesifikasi Jasa" invisible="is_jasa_medis == False">
+                            <field name="durasi_tindakan"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
